@@ -71,7 +71,7 @@ public class Main {
 			int to = cur.to;
 			int cost = cur.cost;
 
-			if (cost < dist[to]) continue;
+			if (cost > dist[to]) continue;
 
 			for (Vertex next : list[to]) {
 				int nextCost = cost + next.cost;
@@ -82,7 +82,6 @@ public class Main {
 				}
 			}
 		}
-
 		return dist[n];
 	}
 }
