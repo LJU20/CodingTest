@@ -8,38 +8,25 @@ public class Main {
 
 		long n = sc.nextLong();
 
-		long[][] arr = { { 1, 1 }, { 1, 0 } };
-		long[][] result = power(arr, n);
+		long[] result = fibo(n);
 
-		long answer = result[0][1];
+		long answer = result[0];
 		System.out.println(answer);
 
 	}
 
-	static long[][] power(long[][] a, long n) {
-		if (n == 1) return a;
+	static long[] fibo(long n) {
+		if (n == 0) return new long[] { 0, 1 };
 
-		long[][] half = power(a, n / 2);
+		long[] half = fibo(n / 2);
 
-		long[][] result = multiply(half, half);
+		long a = half[0];
+		long b = half[1];
 
-		if (n % 2 == 1) result = multiply(result, a);
+		long c = (a * (2 * b - a + mod)) % mod;
+		long d = (a * a + b * b) % mod;
 
-		return result;
-
-	}
-
-	static long[][] multiply(long[][] a, long[][] b) {
-		long[][] result = new long[2][2];
-
-		for (int i = 0; i < 2; i++) {
-			for (int j = 0; j < 2; j++) {
-				for (int k = 0; k < 2; k++) {
-					result[i][j] += a[i][k] * b[k][j];
-					result[i][j] %= mod;
-				}
-			}
-		}
-		return result;
+		if (n % 2 == 0) return new long[] { c, d };
+		else return new long[] { d, (c + d) % mod };
 	}
 }
