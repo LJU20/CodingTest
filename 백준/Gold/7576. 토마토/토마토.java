@@ -8,7 +8,6 @@ import java.util.StringTokenizer;
 public class Main {
 	static int m, n;
 	static int[][] box;
-	static boolean[][] visited;
 	static int[] dr = { -1, 1, 0, 0 };
 	static int[] dc = { 0, 0, -1, 1 };
 	static Queue<int[]> q;
@@ -20,7 +19,6 @@ public class Main {
 		n = Integer.parseInt(st.nextToken());
 
 		box = new int[n][m];
-		visited = new boolean[n][m];
 		q = new ArrayDeque<>();
 		for (int i = 0; i < n; i++) {
 			st = new StringTokenizer(br.readLine());
@@ -28,7 +26,6 @@ public class Main {
 				box[i][j] = Integer.parseInt(st.nextToken());
 				if (box[i][j] == 1) {
 					q.offer(new int[] { i, j });
-					visited[i][j] = true;
 				}
 			}
 		}
@@ -52,10 +49,8 @@ public class Main {
 					int nc = c + dc[d];
 
 					if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
-					if (visited[nr][nc]) continue;
-					if (box[nr][nc] == -1) continue;
+					if (box[nr][nc] != 0) continue;
 					box[nr][nc] = 1;
-					visited[nr][nc] = true;
 					q.offer(new int[] { nr, nc });
 				}
 			}
